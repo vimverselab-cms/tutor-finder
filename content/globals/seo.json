@@ -1,0 +1,10 @@
+{
+  "siteName": "Khaata",
+  "titleTemplate": "%s · Khaata",
+  "defaultImage": "/og-default.png",
+  "defaultImageAlt": "Khaata",
+  "locale": "en_US",
+  "twitterSite": null,
+  "head": [],
+  "schema": null
+}

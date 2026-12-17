@@ -1,0 +1,632 @@
+---
+// Migrated from policy.html. Texts, links and images live in content/data/policy.json.
+import data from '../../content/data/policy.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/policy.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {"class":"bg-paper font-sans text-ink","id":"top"},
+    styles: ["https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap","/assets/css/style.css","/theme-bridge.css"],
+    channels: {"selector":"html:root:not(.dark):not([data-theme='dark'])","vars":{"primary":"primary","primary-ink":"primaryContrast","bg":"background","surface":"surface","surface-2":"surfaceAlt","ink":"text","muted":"muted","border":"border"}},
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline>
+  (function () {
+    try {
+      var saved = null;
+      try { saved = localStorage.getItem("tu.theme.v1"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var root = document.documentElement;
+      root.classList.toggle("dark", theme === "dark");
+      root.dataset.theme = theme;
+      root.classList.add("js");
+      var themeMeta = document.getElementById("theme-color");
+      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#100D26" : "#FFFDF7");
+    } catch (e) { document.documentElement.classList.add("js"); }
+  })();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          paper: "rgb(var(--bg) / <alpha-value>)", surface: "rgb(var(--surface) / <alpha-value>)",
+          surface2: "rgb(var(--surface-2) / <alpha-value>)", ink: "rgb(var(--ink) / <alpha-value>)",
+          muted: "rgb(var(--muted) / <alpha-value>)", line: "rgb(var(--border) / <alpha-value>)",
+          violet: "rgb(var(--primary) / <alpha-value>)", sun: "rgb(var(--accent) / <alpha-value>)",
+          mint: "rgb(var(--mint) / <alpha-value>)", danger: "rgb(var(--danger) / <alpha-value>)"
+        },
+        fontFamily: {
+          display: ["Lexend", "Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
+          sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          bangla: ["Hind Siliguri", "Inter", "sans-serif"]
+        },
+        maxWidth: { prose: "68ch" },
+        boxShadow: { soft: "var(--shadow)", lift: "var(--shadow-lg)" }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+
+<a {...cms.field('link1', 'link', { class: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-paper" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+<div class="topbar">
+  <div class="shell-wide topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-item"><i data-lucide="map-pin" aria-hidden="true"></i><span {...cms.field('text1', 'text')}>{cms.text('text1')}</span></span>
+      <span class="topbar-sep hide-sm"></span>
+      <span class="topbar-item hide-sm"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text2', 'text')}>{cms.text('text2')}</span></span>
+      <span class="topbar-sep hide-sm"></span>
+      <span class="topbar-item hide-sm"><i data-lucide="sparkles" aria-hidden="true"></i><span {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+    </div>
+    <div class="topbar-right">
+      <a class="topbar-item muted" data-wa-link="" data-wa-message="Hi, I have a question about Khaata policies" href="#" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" aria-hidden="true"></i><span data-config="whatsappDisplay" {...cms.field('text4', 'text')}>{cms.text('text4')}</span>
+      </a>
+      <span class="topbar-sep hide-sm"></span>
+      <span class="topbar-item muted hide-sm"><i data-lucide="clock" aria-hidden="true"></i><span {...cms.field('text5', 'text')}>{cms.text('text5')}</span></span>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="/" class="logo" aria-label="Khaata home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M8.5 8h8M8.5 12h6M8.5 16h4.5"></path><path d="M4 7h1.5M4 12h1.5M4 17h1.5"></path>
+        </svg>
+      </span>
+      <span class="logo-type"><span data-config="brandName" {...cms.field('text6', 'text', { class: "logo-word" })}>{cms.text('text6')}</span><span data-config="brandTagline" {...cms.field('text7', 'text', { class: "logo-tag" })}>{cms.text('text7')}</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a {...cms.field('link2', 'link')}><span data-cms-text>{cms.text('link2.text')}</span></a>
+      <a {...cms.field('link3', 'link')}><span data-cms-text>{cms.text('link3.text')}</span></a>
+      <a {...cms.field('link4', 'link')}><span data-cms-text>{cms.text('link4.text')}</span></a>
+      <a {...cms.field('link5', 'link')}><span data-cms-text>{cms.text('link5.text')}</span></a>
+      <a {...cms.field('link6', 'link')}><span data-cms-text>{cms.text('link6.text')}</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch to dark theme">
+        <i class="ico-sun" data-lucide="sun" aria-hidden="true"></i>
+        <i class="ico-moon" data-lucide="moon" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="icon-btn shortlist-btn" data-open-drawer="" aria-haspopup="dialog" aria-controls="shortlist-drawer" aria-expanded="false" aria-label="Open shortlist">
+        <i data-lucide="heart" aria-hidden="true"></i>
+        <span data-shortlist-badge="" {...cms.field('text8', 'text', { class: "badge-count is-empty" })}>{cms.text('text8')}</span>
+      </button>
+      <a {...cms.field('link7', 'link', { class: "btn btn-primary btn-sm header-cta" })}><span data-cms-text>{cms.text('link7.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <button type="button" class="icon-btn menu-btn" data-nav-open="" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mm-title" aria-hidden="true">
+  <div class="mobile-menu-head">
+    <a href="/" class="logo" aria-label="Khaata home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M8.5 8h8M8.5 12h6M8.5 16h4.5"></path><path d="M4 7h1.5M4 12h1.5M4 17h1.5"></path>
+        </svg>
+      </span>
+      <span class="logo-type"><span data-config="brandName" {...cms.field('text9', 'text', { class: "logo-word" })}>{cms.text('text9')}</span><span data-config="brandTagline" {...cms.field('text10', 'text', { class: "logo-tag" })}>{cms.text('text10')}</span></span>
+    </a>
+    <button type="button" class="icon-btn" data-nav-close="" aria-label="Close menu"><i data-lucide="x" aria-hidden="true"></i></button>
+  </div>
+  <div class="mobile-menu-body">
+    <h2 id="mm-title" {...cms.field('text11', 'text', { class: "sr-only" })}>{cms.text('text11')}</h2>
+    <nav aria-label="Mobile">
+      <div class="mm-links">
+        <a class="mm-link" href="/" style="--i:0"><span {...cms.field('text12', 'text')}>{cms.text('text12')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/tutors" style="--i:1"><span {...cms.field('text13', 'text')}>{cms.text('text13')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/#subjects" style="--i:2"><span {...cms.field('text14', 'text')}>{cms.text('text14')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/#how" style="--i:3"><span {...cms.field('text15', 'text')}>{cms.text('text15')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/request?tab=join" style="--i:4"><span {...cms.field('text16', 'text')}>{cms.text('text16')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/#faq" style="--i:5"><span {...cms.field('text17', 'text')}>{cms.text('text17')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </nav>
+    <div class="mm-theme">
+      <span {...cms.field('text18', 'text')}>{cms.text('text18')}</span>
+      <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch to dark theme">
+        <i class="ico-sun" data-lucide="sun" aria-hidden="true"></i>
+        <i class="ico-moon" data-lucide="moon" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="mm-foot">
+      <a {...cms.field('link8', 'link', { class: "btn btn-primary btn-block" })}><span data-cms-text>{cms.text('link8.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <a data-wa-link="" data-wa-message="Hi, I am looking for a tutor" {...cms.field('link9', 'link', { class: "btn btn-wa btn-block" })}>
+        <i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link9.text')}</span> </a>
+    </div>
+    <p class="mm-note"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text19', 'text')}>{cms.text('text19')}</span></p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a {...cms.field('link10', 'link')}><span data-cms-text>{cms.text('link10.text')}</span></a><i data-lucide="chevron-right" aria-hidden="true"></i>
+      <span aria-current="page" {...cms.field('text20', 'text', { class: "current" })}>{cms.text('text20')}</span>
+    </nav>
+    <span class="eyebrow"><i data-lucide="file-text" aria-hidden="true"></i><span {...cms.field('text21', 'text')}>{cms.text('text21')}</span></span>
+    <h1 {...cms.field('text22', 'text')}>{cms.text('text22')}</h1>
+    <p {...cms.field('text23', 'text', { class: "lead" })}>{cms.text('text23')}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center">
+      <span class="badge badge--mint"><i data-lucide="refresh-cw" aria-hidden="true"></i><span {...cms.field('text24', 'text')}>{cms.text('text24')}</span></span>
+      <button type="button" class="btn btn-ghost btn-sm" data-print=""><i data-lucide="printer" aria-hidden="true"></i><span {...cms.field('text25', 'text')}>{cms.text('text25')}</span></button>
+      <a data-wa-link="" data-wa-message="Hi, I have a question about Khaata policies" {...cms.field('link11', 'link', { class: "btn btn-ghost btn-sm" })}>
+        <i data-lucide="message-circle" aria-hidden="true"></i><span data-cms-text>{cms.text('link11.text')}</span> </a>
+    </div>
+  </div>
+</section>
+
+<div class="shell policy-layout">
+  <aside class="policy-nav" role="tablist" aria-label="Policies">
+    <p {...cms.field('text26', 'text', { class: "nav-label" })}>{cms.text('text26')}</p>
+    <button type="button" class="policy-tab" id="ptab-privacy" role="tab" aria-selected="true" aria-controls="policy-privacy" data-policy="privacy">
+      <i data-lucide="lock" aria-hidden="true"></i><span {...cms.field('text27', 'text', { class: "pt-label" })}>{cms.text('text27')}</span>
+    </button>
+    <button type="button" class="policy-tab" id="ptab-terms" role="tab" aria-selected="false" aria-controls="policy-terms" data-policy="terms" tabindex="-1">
+      <i data-lucide="scale" aria-hidden="true"></i><span {...cms.field('text28', 'text', { class: "pt-label" })}>{cms.text('text28')}</span>
+    </button>
+    <button type="button" class="policy-tab" id="ptab-refund" role="tab" aria-selected="false" aria-controls="policy-refund" data-policy="refund" tabindex="-1">
+      <i data-lucide="receipt" aria-hidden="true"></i><span {...cms.field('text29', 'text', { class: "pt-label" })}>{cms.text('text29')}</span>
+    </button>
+    <button type="button" class="policy-tab" id="ptab-booking" role="tab" aria-selected="false" aria-controls="policy-booking" data-policy="booking" tabindex="-1">
+      <i data-lucide="calendar-check" aria-hidden="true"></i><span {...cms.field('text30', 'text', { class: "pt-label" })}>{cms.text('text30')}</span>
+    </button>
+    <div class="policy-help"> <span {...cms.field('text31', 'text')}>{cms.text('text31')}</span> <a data-wa-link="" data-wa-message="Hi, I have a question about Khaata policies" {...cms.field('link12', 'link')}><span data-cms-text>{cms.text('link12.text')}</span> <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </aside>
+
+  <div class="policy-content">
+
+    
+    <section class="policy-panel is-active" id="policy-privacy" role="tabpanel" aria-labelledby="ptab-privacy">
+      <span class="eyebrow"><i data-lucide="lock" aria-hidden="true"></i><span {...cms.field('text32', 'text')}>{cms.text('text32')}</span></span>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);letter-spacing:-0.04em;margin-top:12px" {...cms.field('text33', 'text', { class: "policy-title" })}>{cms.text('text33')}</h2>
+      <p class="updated"><i data-lucide="refresh-cw" aria-hidden="true"></i><span {...cms.field('text34', 'text')}>{cms.text('text34')}</span></p>
+      <p {...cms.field('text35', 'text', { class: "policy-intro" })}>{cms.text('text35')}</p>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text36', 'text', { class: "pn" })}>{cms.text('text36')}</span><span {...cms.field('text37', 'text')}>{cms.text('text37')}</span></h3>
+        <p><strong><span data-config="brandName" {...cms.field('text38', 'text')}>{cms.text('text38')}</span> <span {...cms.field('text39', 'text')}>{cms.text('text39')}</span></strong>, <span data-config="contact.address" {...cms.field('text40', 'text')}>{cms.text('text40')}</span><span {...cms.field('text41', 'text')}>{cms.text('text41')}</span> <a data-wa-link="" data-wa-message="Hi, I have a privacy question" href="#" target="_blank" rel="noopener" style="text-decoration:underline"><span data-config="whatsappDisplay" {...cms.field('text42', 'text')}>{cms.text('text42')}</span></a> <span {...cms.field('text43', 'text')}>{cms.text('text43')}</span> <a data-mail="" href="#" style="text-decoration:underline"><span data-config="contact.email" {...cms.field('text44', 'text')}>{cms.text('text44')}</span></a>.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text45', 'text', { class: "pn" })}>{cms.text('text45')}</span><span {...cms.field('text46', 'text')}>{cms.text('text46')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text47', 'text')}>{cms.text('text47')}</strong> <span {...cms.field('text48', 'text')}>{cms.text('text48')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text49', 'text')}>{cms.text('text49')}</strong> <span {...cms.field('text50', 'text')}>{cms.text('text50')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text51', 'text')}>{cms.text('text51')}</strong> <span {...cms.field('text52', 'text')}>{cms.text('text52')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text53', 'text')}>{cms.text('text53')}</strong> <span {...cms.field('text54', 'text')}>{cms.text('text54')}</span></span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text55', 'text', { class: "pn" })}>{cms.text('text55')}</span><span {...cms.field('text56', 'text')}>{cms.text('text56')}</span></h3>
+        <p><span {...cms.field('text57', 'text')}>{cms.text('text57')}</span> <code>localStorage</code> <span {...cms.field('text58', 'text')}>{cms.text('text58')}</span></p>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text59', 'text')}>{cms.text('text59')}</strong> <span {...cms.field('text60', 'text')}>{cms.text('text60')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text61', 'text')}>{cms.text('text61')}</strong> <span {...cms.field('text62', 'text')}>{cms.text('text62')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text63', 'text')}>{cms.text('text63')}</strong> <span {...cms.field('text64', 'text')}>{cms.text('text64')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text65', 'text')}>{cms.text('text65')}</strong> <span {...cms.field('text66', 'text')}>{cms.text('text66')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text67', 'text')}>{cms.text('text67')}</strong> <span {...cms.field('text68', 'text')}>{cms.text('text68')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text69', 'text')}>{cms.text('text69')}</strong> <span {...cms.field('text70', 'text')}>{cms.text('text70')}</span></span></li>
+        </ul>
+        <div class="policy-callout"><strong {...cms.field('text71', 'text')}>{cms.text('text71')}</strong><span {...cms.field('text72', 'text')}>{cms.text('text72')}</span></div>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text73', 'text', { class: "pn" })}>{cms.text('text73')}</span><span {...cms.field('text74', 'text')}>{cms.text('text74')}</span></h3>
+        <p {...cms.field('text75', 'text')}>{cms.text('text75')}</p>
+        <p {...cms.field('text76', 'text')}>{cms.text('text76')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text77', 'text', { class: "pn" })}>{cms.text('text77')}</span><span {...cms.field('text78', 'text')}>{cms.text('text78')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text79', 'text')}>{cms.text('text79')}</strong> <span {...cms.field('text80', 'text')}>{cms.text('text80')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text81', 'text')}>{cms.text('text81')}</strong> <span {...cms.field('text82', 'text')}>{cms.text('text82')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text83', 'text')}>{cms.text('text83')}</strong> <span {...cms.field('text84', 'text')}>{cms.text('text84')}</span></span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span><strong {...cms.field('text85', 'text')}>{cms.text('text85')}</strong> <span {...cms.field('text86', 'text')}>{cms.text('text86')}</span></span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text87', 'text', { class: "pn" })}>{cms.text('text87')}</span><span {...cms.field('text88', 'text')}>{cms.text('text88')}</span></h3>
+        <p {...cms.field('text89', 'text')}>{cms.text('text89')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text90', 'text', { class: "pn" })}>{cms.text('text90')}</span><span {...cms.field('text91', 'text')}>{cms.text('text91')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text92', 'text')}>{cms.text('text92')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text93', 'text')}>{cms.text('text93')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text94', 'text')}>{cms.text('text94')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text95', 'text')}>{cms.text('text95')}</span></li>
+        </ul>
+        <p {...cms.field('text96', 'text')}>{cms.text('text96')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text97', 'text', { class: "pn" })}>{cms.text('text97')}</span><span {...cms.field('text98', 'text')}>{cms.text('text98')}</span></h3>
+        <p {...cms.field('text99', 'text')}>{cms.text('text99')}</p>
+      </div>
+
+      <div class="policy-contact">
+        <div><strong {...cms.field('text100', 'text')}>{cms.text('text100')}</strong><p {...cms.field('text101', 'text')}>{cms.text('text101')}</p></div>
+        <a data-wa-link="" data-wa-message="Hi, I would like to remove my details" {...cms.field('link13', 'link', { class: "btn btn-primary" })}><i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link13.text')}</span></a>
+      </div>
+    </section>
+
+    
+    <section class="policy-panel" id="policy-terms" role="tabpanel" aria-labelledby="ptab-terms">
+      <span class="eyebrow"><i data-lucide="scale" aria-hidden="true"></i><span {...cms.field('text102', 'text')}>{cms.text('text102')}</span></span>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);letter-spacing:-0.04em;margin-top:12px" {...cms.field('text103', 'text', { class: "policy-title" })}>{cms.text('text103')}</h2>
+      <p class="updated"><i data-lucide="refresh-cw" aria-hidden="true"></i><span {...cms.field('text104', 'text')}>{cms.text('text104')}</span></p>
+      <p {...cms.field('text105', 'text', { class: "policy-intro" })}>{cms.text('text105')}</p>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text106', 'text', { class: "pn" })}>{cms.text('text106')}</span><span {...cms.field('text107', 'text')}>{cms.text('text107')}</span></h3>
+        <p {...cms.field('text108', 'text')}>{cms.text('text108')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text109', 'text', { class: "pn" })}>{cms.text('text109')}</span><span {...cms.field('text110', 'text')}>{cms.text('text110')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text111', 'text')}>{cms.text('text111')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text112', 'text')}>{cms.text('text112')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text113', 'text')}>{cms.text('text113')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text114', 'text')}>{cms.text('text114')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text115', 'text', { class: "pn" })}>{cms.text('text115')}</span><span {...cms.field('text116', 'text')}>{cms.text('text116')}</span></h3>
+        <p><span {...cms.field('text117', 'text')}>{cms.text('text117')}</span> <strong {...cms.field('text118', 'text')}>{cms.text('text118')}</strong> <span {...cms.field('text119', 'text')}>{cms.text('text119')}</span></p>
+        <p {...cms.field('text120', 'text')}>{cms.text('text120')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text121', 'text', { class: "pn" })}>{cms.text('text121')}</span><span {...cms.field('text122', 'text')}>{cms.text('text122')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text123', 'text')}>{cms.text('text123')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text124', 'text')}>{cms.text('text124')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text125', 'text')}>{cms.text('text125')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text126', 'text')}>{cms.text('text126')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text127', 'text', { class: "pn" })}>{cms.text('text127')}</span><span {...cms.field('text128', 'text')}>{cms.text('text128')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text129', 'text')}>{cms.text('text129')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text130', 'text')}>{cms.text('text130')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text131', 'text')}>{cms.text('text131')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text132', 'text')}>{cms.text('text132')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text133', 'text', { class: "pn" })}>{cms.text('text133')}</span><span {...cms.field('text134', 'text')}>{cms.text('text134')}</span></h3>
+        <p {...cms.field('text135', 'text')}>{cms.text('text135')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text136', 'text', { class: "pn" })}>{cms.text('text136')}</span><span {...cms.field('text137', 'text')}>{cms.text('text137')}</span></h3>
+        <p {...cms.field('text138', 'text')}>{cms.text('text138')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text139', 'text', { class: "pn" })}>{cms.text('text139')}</span><span {...cms.field('text140', 'text')}>{cms.text('text140')}</span></h3>
+        <p {...cms.field('text141', 'text')}>{cms.text('text141')}</p>
+      </div>
+    </section>
+
+    
+    <section class="policy-panel" id="policy-refund" role="tabpanel" aria-labelledby="ptab-refund">
+      <span class="eyebrow"><i data-lucide="receipt" aria-hidden="true"></i><span {...cms.field('text142', 'text')}>{cms.text('text142')}</span></span>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);letter-spacing:-0.04em;margin-top:12px" {...cms.field('text143', 'text', { class: "policy-title" })}>{cms.text('text143')}</h2>
+      <p class="updated"><i data-lucide="refresh-cw" aria-hidden="true"></i><span {...cms.field('text144', 'text')}>{cms.text('text144')}</span></p>
+      <p class="policy-intro"><strong data-media-fee="" {...cms.field('text145', 'text')}>{cms.text('text145')}</strong> <span {...cms.field('text146', 'text')}>{cms.text('text146')}</span></p>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text147', 'text', { class: "pn" })}>{cms.text('text147')}</span><span {...cms.field('text148', 'text')}>{cms.text('text148')}</span></h3>
+        <p {...cms.field('text149', 'text')}>{cms.text('text149')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text150', 'text', { class: "pn" })}>{cms.text('text150')}</span><span {...cms.field('text151', 'text')}>{cms.text('text151')}</span></h3>
+        <p {...cms.field('text152', 'text')}>{cms.text('text152')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text153', 'text', { class: "pn" })}>{cms.text('text153')}</span><span {...cms.field('text154', 'text')}>{cms.text('text154')}</span></h3>
+        <p {...cms.field('text155', 'text')}>{cms.text('text155')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text156', 'text', { class: "pn" })}>{cms.text('text156')}</span><span {...cms.field('text157', 'text')}>{cms.text('text157')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text158', 'text')}>{cms.text('text158')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text159', 'text')}>{cms.text('text159')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text160', 'text')}>{cms.text('text160')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text161', 'text', { class: "pn" })}>{cms.text('text161')}</span><span {...cms.field('text162', 'text')}>{cms.text('text162')}</span></h3>
+        <p {...cms.field('text163', 'text')}>{cms.text('text163')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text164', 'text', { class: "pn" })}>{cms.text('text164')}</span><span {...cms.field('text165', 'text')}>{cms.text('text165')}</span></h3>
+        <p {...cms.field('text166', 'text')}>{cms.text('text166')}</p>
+      </div>
+
+      <div class="policy-callout"><strong {...cms.field('text167', 'text')}>{cms.text('text167')}</strong><span {...cms.field('text168', 'text')}>{cms.text('text168')}</span></div>
+
+      <div class="policy-contact">
+        <div><strong {...cms.field('text169', 'text')}>{cms.text('text169')}</strong><p {...cms.field('text170', 'text')}>{cms.text('text170')}</p></div>
+        <a data-wa-link="" data-wa-message="Hi, I would like to ask about a media fee refund" {...cms.field('link14', 'link', { class: "btn btn-primary" })}><i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link14.text')}</span></a>
+      </div>
+    </section>
+
+    
+    <section class="policy-panel" id="policy-booking" role="tabpanel" aria-labelledby="ptab-booking">
+      <span class="eyebrow"><i data-lucide="calendar-check" aria-hidden="true"></i><span {...cms.field('text171', 'text')}>{cms.text('text171')}</span></span>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);letter-spacing:-0.04em;margin-top:12px" {...cms.field('text172', 'text', { class: "policy-title" })}>{cms.text('text172')}</h2>
+      <p class="updated"><i data-lucide="refresh-cw" aria-hidden="true"></i><span {...cms.field('text173', 'text')}>{cms.text('text173')}</span></p>
+      <p {...cms.field('text174', 'text', { class: "policy-intro" })}>{cms.text('text174')}</p>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text175', 'text', { class: "pn" })}>{cms.text('text175')}</span><span {...cms.field('text176', 'text')}>{cms.text('text176')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text177', 'text')}>{cms.text('text177')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text178', 'text')}>{cms.text('text178')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text179', 'text')}>{cms.text('text179')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text180', 'text')}>{cms.text('text180')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text181', 'text', { class: "pn" })}>{cms.text('text181')}</span><span {...cms.field('text182', 'text')}>{cms.text('text182')}</span></h3>
+        <p {...cms.field('text183', 'text')}>{cms.text('text183')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text184', 'text', { class: "pn" })}>{cms.text('text184')}</span><span {...cms.field('text185', 'text')}>{cms.text('text185')}</span></h3>
+        <p {...cms.field('text186', 'text')}>{cms.text('text186')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text187', 'text', { class: "pn" })}>{cms.text('text187')}</span><span {...cms.field('text188', 'text')}>{cms.text('text188')}</span></h3>
+        <p {...cms.field('text189', 'text')}>{cms.text('text189')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text190', 'text', { class: "pn" })}>{cms.text('text190')}</span><span {...cms.field('text191', 'text')}>{cms.text('text191')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text192', 'text')}>{cms.text('text192')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text193', 'text')}>{cms.text('text193')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text194', 'text')}>{cms.text('text194')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text195', 'text')}>{cms.text('text195')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text196', 'text', { class: "pn" })}>{cms.text('text196')}</span><span {...cms.field('text197', 'text')}>{cms.text('text197')}</span></h3>
+        <p {...cms.field('text198', 'text')}>{cms.text('text198')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text199', 'text', { class: "pn" })}>{cms.text('text199')}</span><span {...cms.field('text200', 'text')}>{cms.text('text200')}</span></h3>
+        <ul>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text201', 'text')}>{cms.text('text201')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text202', 'text')}>{cms.text('text202')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text203', 'text')}>{cms.text('text203')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text204', 'text')}>{cms.text('text204')}</span></li>
+          <li><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text205', 'text')}>{cms.text('text205')}</span></li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text206', 'text', { class: "pn" })}>{cms.text('text206')}</span><span {...cms.field('text207', 'text')}>{cms.text('text207')}</span></h3>
+        <p {...cms.field('text208', 'text')}>{cms.text('text208')}</p>
+      </div>
+
+      <div class="policy-section">
+        <h3><span {...cms.field('text209', 'text', { class: "pn" })}>{cms.text('text209')}</span><span {...cms.field('text210', 'text')}>{cms.text('text210')}</span></h3>
+        <p><span {...cms.field('text211', 'text')}>{cms.text('text211')}</span> <a data-wa-link="" data-wa-message="Hi, I need help with a booking" href="#" target="_blank" rel="noopener" style="text-decoration:underline"><span data-config="whatsappDisplay" {...cms.field('text212', 'text')}>{cms.text('text212')}</span></a> <span {...cms.field('text213', 'text')}>{cms.text('text213')}</span></p>
+      </div>
+
+      <div class="policy-contact">
+        <div><strong {...cms.field('text214', 'text')}>{cms.text('text214')}</strong><p {...cms.field('text215', 'text')}>{cms.text('text215')}</p></div>
+        <a {...cms.field('link15', 'link', { class: "btn btn-primary" })}><span data-cms-text>{cms.text('link15.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo" aria-label="Khaata home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+              <path d="M8.5 8h8M8.5 12h6M8.5 16h4.5"></path><path d="M4 7h1.5M4 12h1.5M4 17h1.5"></path>
+            </svg>
+          </span>
+          <span class="logo-type"><span data-config="brandName" {...cms.field('text216', 'text', { class: "logo-word" })}>{cms.text('text216')}</span><span data-config="brandTagline" {...cms.field('text217', 'text', { class: "logo-tag" })}>{cms.text('text217')}</span></span>
+        </a>
+        <p data-config="brandAbout" {...cms.field('text218', 'text', { class: "footer-about" })}>{cms.text('text218')}</p>
+        <p lang="bn" style="margin-top:10px" {...cms.field('text219', 'text', { class: "footer-about bangla" })}>{cms.text('text219')}</p>
+        <div class="socials">
+          <a data-social="facebook" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Khaata on Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+          <a data-social="instagram" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Khaata on Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+          <a data-social="youtube" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="Khaata on YouTube"><i data-lucide="youtube" aria-hidden="true"></i></a>
+          <a data-social="tiktok" href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="Khaata on TikTok"><i data-lucide="music-2" aria-hidden="true"></i></a>
+          <a data-wa-link="" data-wa-message="Hi, I am looking for a tutor" href="#" target="_blank" rel="noopener" aria-label="Chat with Khaata on WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 {...cms.field('text220', 'text')}>{cms.text('text220')}</h4>
+        <div class="footer-links">
+          <a {...cms.field('link16', 'link')}><span data-cms-text>{cms.text('link16.text')}</span></a>
+          <a {...cms.field('link17', 'link')}><span data-cms-text>{cms.text('link17.text')}</span></a>
+          <a {...cms.field('link18', 'link')}><span data-cms-text>{cms.text('link18.text')}</span></a>
+          <a {...cms.field('link19', 'link')}><span data-cms-text>{cms.text('link19.text')}</span></a>
+          <a {...cms.field('link20', 'link')}><span data-cms-text>{cms.text('link20.text')}</span></a>
+          <a {...cms.field('link21', 'link')}><span data-cms-text>{cms.text('link21.text')}</span></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 {...cms.field('text221', 'text')}>{cms.text('text221')}</h4>
+        <div class="footer-links">
+          <a {...cms.field('link22', 'link')}><span data-cms-text>{cms.text('link22.text')}</span></a>
+          <a {...cms.field('link23', 'link')}><span data-cms-text>{cms.text('link23.text')}</span></a>
+          <a {...cms.field('link24', 'link')}><span data-cms-text>{cms.text('link24.text')}</span></a>
+          <a {...cms.field('link25', 'link')}><span data-cms-text>{cms.text('link25.text')}</span></a>
+          <a {...cms.field('link26', 'link')}><span data-cms-text>{cms.text('link26.text')}</span></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 {...cms.field('text222', 'text')}>{cms.text('text222')}</h4>
+        <div class="footer-links">
+          <a {...cms.field('link27', 'link')}><span data-cms-text>{cms.text('link27.text')}</span></a>
+          <a {...cms.field('link28', 'link')}><span data-cms-text>{cms.text('link28.text')}</span></a>
+          <a {...cms.field('link29', 'link')}><span data-cms-text>{cms.text('link29.text')}</span></a>
+          <a {...cms.field('link30', 'link')}><span data-cms-text>{cms.text('link30.text')}</span></a>
+          <a data-wa-link="" data-wa-message="Hi, I need help with a tutor request" {...cms.field('link31', 'link')}><span data-cms-text>{cms.text('link31.text')}</span></a>
+        </div>
+      </div>
+      <div class="footer-col footer-col--contact">
+        <h4 {...cms.field('text223', 'text')}>{cms.text('text223')}</h4>
+        <div class="footer-contact">
+          <a class="contact-line" data-wa-link="" data-wa-message="Hi, I am looking for a tutor" href="#" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <span><strong style="color:rgb(var(--footer-text));font-weight:600" {...cms.field('text224', 'text')}>{cms.text('text224')}</strong><br /><span data-config="whatsappDisplay" {...cms.field('text225', 'text')}>{cms.text('text225')}</span></span>
+          </a>
+          <a class="contact-line" data-tel="" href="#"><i data-lucide="phone" aria-hidden="true"></i><span data-config="contact.phone" {...cms.field('text226', 'text')}>{cms.text('text226')}</span></a>
+          <a class="contact-line" data-mail="" href="#"><i data-lucide="mail" aria-hidden="true"></i><span data-config="contact.email" {...cms.field('text227', 'text')}>{cms.text('text227')}</span></a>
+          <p class="contact-line"><i data-lucide="map-pin" aria-hidden="true"></i><span data-config="contact.address" {...cms.field('text228', 'text')}>{cms.text('text228')}</span></p>
+          <p class="contact-line"><i data-lucide="clock" aria-hidden="true"></i><span data-config="contact.hours" {...cms.field('text229', 'text')}>{cms.text('text229')}</span></p>
+        </div>
+        <div class="footer-cta">
+          <strong {...cms.field('text230', 'text')}>{cms.text('text230')}</strong>
+          <p {...cms.field('text231', 'text')}>{cms.text('text231')}</p>
+          <a data-wa-link="" data-wa-message="Hi, I want to join Khaata as a tutor" {...cms.field('link32', 'link', { class: "btn btn-wa" })}><i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link32.text')}</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-steps">
+      <div class="footer-step"><b><i data-lucide="search" aria-hidden="true"></i><span {...cms.field('text232', 'text')}>{cms.text('text232')}</span></b><span {...cms.field('text233', 'text')}>{cms.text('text233')}</span></div>
+      <div class="footer-step"><b><i data-lucide="send" aria-hidden="true"></i><span {...cms.field('text234', 'text')}>{cms.text('text234')}</span></b><span {...cms.field('text235', 'text')}>{cms.text('text235')}</span></div>
+      <div class="footer-step"><b><i data-lucide="sparkles" aria-hidden="true"></i><span {...cms.field('text236', 'text')}>{cms.text('text236')}</span></b><span {...cms.field('text237', 'text')}>{cms.text('text237')}</span></div>
+      <div class="footer-step"><b><i data-lucide="book-open-check" aria-hidden="true"></i><span {...cms.field('text238', 'text')}>{cms.text('text238')}</span></b><span {...cms.field('text239', 'text')}>{cms.text('text239')}</span></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year="" {...cms.field('text240', 'text')}>{cms.text('text240')}</span> <span data-config="brandName" {...cms.field('text241', 'text')}>{cms.text('text241')}</span> <span {...cms.field('text242', 'text')}>{cms.text('text242')}</span></p>
+      <div class="legal">
+        <a {...cms.field('link33', 'link')}><span data-cms-text>{cms.text('link33.text')}</span></a>
+        <a {...cms.field('link34', 'link')}><span data-cms-text>{cms.text('link34.text')}</span></a>
+        <a {...cms.field('link35', 'link')}><span data-cms-text>{cms.text('link35.text')}</span></a>
+        <a {...cms.field('link36', 'link')}><span data-cms-text>{cms.text('link36.text')}</span></a>
+      </div>
+      <div class="pay-chips" aria-label="Payment and service badges">
+        <span {...cms.field('text243', 'text', { class: "pay-chip" })}>{cms.text('text243')}</span><span {...cms.field('text244', 'text', { class: "pay-chip" })}>{cms.text('text244')}</span><span {...cms.field('text245', 'text', { class: "pay-chip" })}>{cms.text('text245')}</span><span {...cms.field('text246', 'text', { class: "pay-chip" })}>{cms.text('text246')}</span><span {...cms.field('text247', 'text', { class: "pay-chip" })}>{cms.text('text247')}</span>
+      </div>
+      <a data-to-top="" {...cms.field('link37', 'link', { class: "footer-top-btn" })}><span data-cms-text>{cms.text('link37.text')}</span> <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script is:inline src="/assets/js/config.js"></script>
+<script is:inline src="/assets/js/tutors.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline>
+  /* Policy tabs — hash-linkable, keyboard accessible. */
+  (function () {
+    "use strict";
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-policy]"));
+    var panels = Array.prototype.slice.call(document.querySelectorAll(".policy-panel"));
+    var VALID = ["privacy", "terms", "refund", "booking"];
+
+    function show(name, push) {
+      if (VALID.indexOf(name) === -1) name = "privacy";
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-policy") === name;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (panel) {
+        panel.classList.toggle("is-active", panel.id === "policy-" + name);
+      });
+      if (push) {
+        var params = new URLSearchParams(window.location.search);
+        var query = params.toString();
+        var url = window.location.pathname + (query ? "?" + query : "") + "#" + name;
+        try { window.history.replaceState(null, "", url); } catch (err) {}
+        var layout = document.querySelector(".policy-layout");
+        if (layout) layout.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { show(tab.getAttribute("data-policy"), true); });
+      tab.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        var step = (event.key === "ArrowDown" || event.key === "ArrowRight") ? 1 : -1;
+        var next = (index + step + tabs.length) % tabs.length;
+        show(tabs[next].getAttribute("data-policy"), true);
+        tabs[next].focus();
+      });
+    });
+
+    var print = document.querySelector("[data-print]");
+    if (print) print.addEventListener("click", function () { window.print(); });
+
+    var hash = (window.location.hash || "").replace("#", "");
+    var initial = VALID.indexOf(hash) !== -1 ? hash : "privacy";
+    show(initial, false);
+    if (hash && VALID.indexOf(hash) !== -1) {
+      setTimeout(function () {
+        var layout = document.querySelector(".policy-layout");
+        if (layout) layout.scrollIntoView({ block: "start" });
+      }, 60);
+    }
+
+    window.addEventListener("hashchange", function () {
+      var name = (window.location.hash || "").replace("#", "");
+      if (VALID.indexOf(name) !== -1) show(name, false);
+    });
+  })();
+</script>
+
+
+
+</BaseLayout>

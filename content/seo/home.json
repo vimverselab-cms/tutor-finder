@@ -1,0 +1,66 @@
+{
+  "title": "Khaata — Verified Home & Online Tutors in Dhaka",
+  "description": "Khaata is a Dhaka tuition media connecting guardians with verified home and online tutors for Class 1–12, SSC, HSC, admission, IELTS, Quran and music. Free trial class. Request a tutor on WhatsApp.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1758525862357-27fb39545240?w=1200&h=630&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Khaata — The right tutor, right at your table",
+    "description": "Verified home and online tutors in Dhaka. Shortlist profiles, send one request, meet for a free trial class.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Khaata — Verified home & online tutors in Dhaka",
+    "description": "Verified tutors, honest profiles and a hand-matched trial class. No advance payment."
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Khaata",
+        "description": "Tuition media connecting guardians in Dhaka with verified home and online tutors.",
+        "url": "https://khaata.com.bd/",
+        "logo": "https://khaata.com.bd/assets/img/logo-light.svg",
+        "areaServed": {
+          "@type": "City",
+          "name": "Dhaka"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+8801817807594",
+          "contactType": "customer service",
+          "areaServed": "BD",
+          "availableLanguage": [
+            "Bengali",
+            "English"
+          ]
+        },
+        "sameAs": [
+          "https://facebook.com/",
+          "https://instagram.com/",
+          "https://youtube.com/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Khaata",
+        "url": "https://khaata.com.bd/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://khaata.com.bd/tutors.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  },
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#FFFDF7\" id=\"theme-color\">"
+  ]
+}

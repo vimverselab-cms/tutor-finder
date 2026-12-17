@@ -1,0 +1,723 @@
+---
+// Migrated from index.html. Texts, links and images live in content/data/home.json.
+import data from '../../content/data/home.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/home.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {"class":"bg-paper font-sans text-ink","id":"top"},
+    styles: ["https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap","/assets/css/style.css","/theme-bridge.css"],
+    channels: {"selector":"html:root:not(.dark):not([data-theme='dark'])","vars":{"primary":"primary","primary-ink":"primaryContrast","bg":"background","surface":"surface","surface-2":"surfaceAlt","ink":"text","muted":"muted","border":"border"}},
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline>
+  /* Theme before first paint — no flash. Keep the key in sync with CONFIG.storageKeys.theme. */
+  (function () {
+    try {
+      var saved = null;
+      try { saved = localStorage.getItem("tu.theme.v1"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var root = document.documentElement;
+      root.classList.toggle("dark", theme === "dark");
+      root.dataset.theme = theme;
+      root.classList.add("js");
+      var themeMeta = document.getElementById("theme-color");
+      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#100D26" : "#FFFDF7");
+    } catch (e) { document.documentElement.classList.add("js"); }
+  })();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          paper: "rgb(var(--bg) / <alpha-value>)",
+          surface: "rgb(var(--surface) / <alpha-value>)",
+          surface2: "rgb(var(--surface-2) / <alpha-value>)",
+          ink: "rgb(var(--ink) / <alpha-value>)",
+          muted: "rgb(var(--muted) / <alpha-value>)",
+          line: "rgb(var(--border) / <alpha-value>)",
+          violet: "rgb(var(--primary) / <alpha-value>)",
+          sun: "rgb(var(--accent) / <alpha-value>)",
+          mint: "rgb(var(--mint) / <alpha-value>)",
+          danger: "rgb(var(--danger) / <alpha-value>)"
+        },
+        fontFamily: {
+          display: ["Lexend", "Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
+          sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          bangla: ["Hind Siliguri", "Inter", "sans-serif"]
+        },
+        maxWidth: { prose: "68ch" },
+        boxShadow: { soft: "var(--shadow)", lift: "var(--shadow-lg)" }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+
+<a {...cms.field('link1', 'link', { class: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-paper" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+
+<div class="topbar">
+  <div class="shell-wide topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-item"><i data-lucide="map-pin" aria-hidden="true"></i><span {...cms.field('text1', 'text')}>{cms.text('text1')}</span></span>
+      <span class="topbar-sep hide-sm"></span>
+      <span class="topbar-item hide-sm"><i data-lucide="sparkles" aria-hidden="true"></i><span {...cms.field('text2', 'text')}>{cms.text('text2')}</span></span>
+      <span class="topbar-sep hide-sm"></span>
+      <span class="topbar-item hide-sm"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+    </div>
+    <div class="topbar-right">
+      <a class="topbar-item muted" data-wa-link="" data-wa-message="Hi, I am looking for a tutor" href="#" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" aria-hidden="true"></i>
+        <span data-config="whatsappDisplay" {...cms.field('text4', 'text')}>{cms.text('text4')}</span>
+      </a>
+      <span class="topbar-sep hide-sm"></span>
+      <span class="topbar-item muted hide-sm"><i data-lucide="clock" aria-hidden="true"></i><span {...cms.field('text5', 'text')}>{cms.text('text5')}</span></span>
+    </div>
+  </div>
+</div>
+
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="/" class="logo" aria-label="Khaata home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M8.5 8h8M8.5 12h6M8.5 16h4.5"></path>
+          <path d="M4 7h1.5M4 12h1.5M4 17h1.5"></path>
+        </svg>
+      </span>
+      <span class="logo-type">
+        <span data-config="brandName" {...cms.field('text6', 'text', { class: "logo-word" })}>{cms.text('text6')}</span>
+        <span data-config="brandTagline" {...cms.field('text7', 'text', { class: "logo-tag" })}>{cms.text('text7')}</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a {...cms.field('link2', 'link')}><span data-cms-text>{cms.text('link2.text')}</span></a>
+      <a {...cms.field('link3', 'link')}><span data-cms-text>{cms.text('link3.text')}</span></a>
+      <a {...cms.field('link4', 'link')}><span data-cms-text>{cms.text('link4.text')}</span></a>
+      <a {...cms.field('link5', 'link')}><span data-cms-text>{cms.text('link5.text')}</span></a>
+      <a {...cms.field('link6', 'link')}><span data-cms-text>{cms.text('link6.text')}</span></a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch to dark theme">
+        <i class="ico-sun" data-lucide="sun" aria-hidden="true"></i>
+        <i class="ico-moon" data-lucide="moon" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="icon-btn shortlist-btn" data-open-drawer="" aria-haspopup="dialog" aria-controls="shortlist-drawer" aria-expanded="false" aria-label="Open shortlist">
+        <i data-lucide="heart" aria-hidden="true"></i>
+        <span data-shortlist-badge="" {...cms.field('text8', 'text', { class: "badge-count is-empty" })}>{cms.text('text8')}</span>
+      </button>
+      <a {...cms.field('link7', 'link', { class: "btn btn-primary btn-sm header-cta" })}><span data-cms-text>{cms.text('link7.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <button type="button" class="icon-btn menu-btn" data-nav-open="" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mm-title" aria-hidden="true">
+  <div class="mobile-menu-head">
+    <a href="/" class="logo" aria-label="Khaata home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M8.5 8h8M8.5 12h6M8.5 16h4.5"></path><path d="M4 7h1.5M4 12h1.5M4 17h1.5"></path>
+        </svg>
+      </span>
+      <span class="logo-type"><span data-config="brandName" {...cms.field('text9', 'text', { class: "logo-word" })}>{cms.text('text9')}</span><span data-config="brandTagline" {...cms.field('text10', 'text', { class: "logo-tag" })}>{cms.text('text10')}</span></span>
+    </a>
+    <button type="button" class="icon-btn" data-nav-close="" aria-label="Close menu"><i data-lucide="x" aria-hidden="true"></i></button>
+  </div>
+  <div class="mobile-menu-body">
+    <h2 id="mm-title" {...cms.field('text11', 'text', { class: "sr-only" })}>{cms.text('text11')}</h2>
+    <nav aria-label="Mobile">
+      <div class="mm-links">
+        <a class="mm-link" href="/" aria-current="page" style="--i:0"><span {...cms.field('text12', 'text')}>{cms.text('text12')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/tutors" style="--i:1"><span {...cms.field('text13', 'text')}>{cms.text('text13')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/#subjects" style="--i:2"><span {...cms.field('text14', 'text')}>{cms.text('text14')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/#how" style="--i:3"><span {...cms.field('text15', 'text')}>{cms.text('text15')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/request?tab=join" style="--i:4"><span {...cms.field('text16', 'text')}>{cms.text('text16')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="mm-link" href="/#faq" style="--i:5"><span {...cms.field('text17', 'text')}>{cms.text('text17')}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </nav>
+        <div class="mm-theme">
+      <span {...cms.field('text18', 'text')}>{cms.text('text18')}</span>
+      <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch to dark theme">
+        <i class="ico-sun" data-lucide="sun" aria-hidden="true"></i>
+        <i class="ico-moon" data-lucide="moon" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="mm-foot">
+      <a {...cms.field('link8', 'link', { class: "btn btn-primary btn-block" })}><span data-cms-text>{cms.text('link8.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <a data-wa-link="" data-wa-message="Hi, I am looking for a tutor" {...cms.field('link9', 'link', { class: "btn btn-wa btn-block" })}>
+        <i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link9.text')}</span> </a>
+    </div>
+    <p class="mm-note"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text19', 'text')}>{cms.text('text19')}</span></p>
+  </div>
+</div>
+
+<main id="main">
+
+
+<section class="hero notebook-lines">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-reveal=""><span class="dot" aria-hidden="true"></span><span {...cms.field('text20', 'text')}>{cms.text('text20')}</span></span>
+
+      <h1 class="hero-title" data-reveal="" style="--d:40ms"> <span {...cms.field('text21', 'text')}>{cms.text('text21')}</span> <span class="hand-underline"><span {...cms.field('text22', 'text')}>{cms.text('text22')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </span>,
+        <span {...cms.field('text23', 'text', { class: "line-2" })}>{cms.text('text23')}</span>
+        <span lang="bn" {...cms.field('text24', 'text', { class: "bangla" })}>{cms.text('text24')}</span>
+      </h1>
+
+      <p class="hero-sub" data-reveal="" style="--d:80ms"> <span {...cms.field('text25', 'text')}>{cms.text('text25')}</span> <strong {...cms.field('text26', 'text')}>{cms.text('text26')}</strong> <span {...cms.field('text27', 'text')}>{cms.text('text27')}</span> </p>
+
+      <form class="hero-search" id="heroSearch" action="/tutors" method="get" role="search" aria-label="Find a tutor" data-reveal="" style="--d:110ms">
+        <span class="punch" aria-hidden="true"></span>
+        <span class="punch" aria-hidden="true"></span>
+        <span class="punch" aria-hidden="true"></span>
+        <div class="hsearch-grid">
+          <div class="hsearch-field">
+            <label for="hero-level"><i data-lucide="graduation-cap" aria-hidden="true"></i><span {...cms.field('text28', 'text')}>{cms.text('text28')}</span></label>
+            <select id="hero-level" name="level">
+              <option value="" {...cms.field('text29', 'text')}>{cms.text('text29')}</option>
+            </select>
+          </div>
+          <div class="hsearch-field">
+            <label for="hero-subject"><i data-lucide="book-open" aria-hidden="true"></i><span {...cms.field('text30', 'text')}>{cms.text('text30')}</span></label>
+            <select id="hero-subject" name="subject">
+              <option value="" {...cms.field('text31', 'text')}>{cms.text('text31')}</option>
+            </select>
+          </div>
+          <div class="hsearch-field">
+            <label for="hero-area"><i data-lucide="map-pin" aria-hidden="true"></i><span {...cms.field('text32', 'text')}>{cms.text('text32')}</span></label>
+            <select id="hero-area" name="area">
+              <option value="" {...cms.field('text33', 'text')}>{cms.text('text33')}</option>
+            </select>
+          </div>
+          <div class="hsearch-field">
+            <label for="hero-mode"><i data-lucide="laptop" aria-hidden="true"></i><span {...cms.field('text34', 'text')}>{cms.text('text34')}</span></label>
+            <select id="hero-mode" name="mode">
+              <option value="" {...cms.field('text35', 'text')}>{cms.text('text35')}</option>
+              <option value="Home" {...cms.field('text36', 'text')}>{cms.text('text36')}</option>
+              <option value="Online" {...cms.field('text37', 'text')}>{cms.text('text37')}</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg hsearch-submit">
+          <i data-lucide="search" aria-hidden="true"></i> <span {...cms.field('text38', 'text')}>{cms.text('text38')}</span> </button>
+        <div class="hero-search-foot">
+          <span class="wa"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text39', 'text')}>{cms.text('text39')}</span></span>
+          <a data-wa-link="" data-wa-message="Hi, I need help choosing a tutor" style="font-size:11.5px;padding:0;border-bottom:0" {...cms.field('link10', 'link', { class: "link-more" })}> <span data-cms-text>{cms.text('link10.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </form>
+
+      <div class="hero-quick" data-reveal="" style="--d:140ms;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
+        <a {...cms.field('link11', 'link', { class: "chip" })}><span data-cms-text>{cms.text('link11.text')}</span></a>
+        <a {...cms.field('link12', 'link', { class: "chip" })}><span data-cms-text>{cms.text('link12.text')}</span></a>
+        <a {...cms.field('link13', 'link', { class: "chip" })}><span data-cms-text>{cms.text('link13.text')}</span></a>
+        <a {...cms.field('link14', 'link', { class: "chip" })}><span data-cms-text>{cms.text('link14.text')}</span></a>
+      </div>
+
+      <div class="hero-trust" data-reveal="" style="--d:170ms">
+        <div class="avatar-row" aria-hidden="true">
+          <img onerror="this.onerror=null;this.src='/assets/img/fallback-person.svg'" {...cms.field('image1', 'image')} />
+          <img onerror="this.onerror=null;this.src='/assets/img/fallback-person.svg'" {...cms.field('image2', 'image')} />
+          <img onerror="this.onerror=null;this.src='/assets/img/fallback-person.svg'" {...cms.field('image3', 'image')} />
+          <span class="av">+</span>
+        </div>
+        <span><strong {...cms.field('text40', 'text')}>{cms.text('text40')}</strong> <span {...cms.field('text41', 'text')}>{cms.text('text41')}</span></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="t-item"><i data-lucide="star" aria-hidden="true"></i><span {...cms.field('text42', 'text')}>{cms.text('text42')}</span></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="t-item"><i data-lucide="user-round-check" aria-hidden="true"></i><span {...cms.field('text43', 'text')}>{cms.text('text43')}</span></span>
+      </div>
+    </div>
+
+    <div class="hero-stage" id="heroStage" aria-label="A verified tutor helping a student at a table">
+      <svg class="hero-doodle hero-doodle--arrow" viewBox="0 0 120 70" fill="none" aria-hidden="true">
+        <path d="M6 54c24-4 46-16 62-34M58 14l16 2 2 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <svg class="hero-doodle hero-doodle--star" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 4l5.2 13.4L43 22l-13.8 4.6L24 40l-5.2-13.4L5 22l13.8-4.6L24 4Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path>
+      </svg>
+      <svg class="hero-doodle hero-doodle--spiral" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+        <path d="M35 35c0-8 10-8 10 0s-14 14-20 4 2-24 16-24 24 16 18 30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+      <span class="orbit-dot" style="top:19%;left:4%" aria-hidden="true"></span>
+      <span class="orbit-dot" style="bottom:14%;right:8%;background:rgb(var(--accent));animation-delay:-2s" aria-hidden="true"></span>
+
+      <div class="hero-stack" id="heroStack">
+        <div class="paper-layer paper-1" aria-hidden="true"></div>
+        <div class="paper-layer paper-2" aria-hidden="true"></div>
+        <div class="paper-layer paper-3">
+          <div class="hero-photo">
+            <img fetchpriority="high" data-fade="" onerror="this.onerror=null;this.src='/assets/img/fallback-banner.svg'" {...cms.field('image4', 'image')} />
+          </div>
+          <span class="hero-verified"><i data-lucide="badge-check" aria-hidden="true"></i><span {...cms.field('text44', 'text')}>{cms.text('text44')}</span></span>
+        </div>
+
+        <div class="hero-sticker hero-sticker--math">
+          <span class="hs-ico"><i data-lucide="calculator" aria-hidden="true"></i><span {...cms.field('text45', 'text')}>{cms.text('text45')}</span></span>
+          <strong {...cms.field('text46', 'text')}>{cms.text('text46')}</strong>
+          <small {...cms.field('text47', 'text')}>{cms.text('text47')}</small>
+        </div>
+        <div class="hero-sticker hero-sticker--physics">
+          <span class="hs-ico"><i data-lucide="atom" aria-hidden="true"></i><span {...cms.field('text48', 'text')}>{cms.text('text48')}</span></span>
+          <strong {...cms.field('text49', 'text')}>{cms.text('text49')}</strong>
+          <small {...cms.field('text50', 'text')}>{cms.text('text50')}</small>
+        </div>
+        <div class="hero-sticker hero-sticker--english">
+          <span class="hs-ico"><i data-lucide="languages" aria-hidden="true"></i><span {...cms.field('text51', 'text')}>{cms.text('text51')}</span></span>
+          <strong {...cms.field('text52', 'text')}>{cms.text('text52')}</strong>
+          <small {...cms.field('text53', 'text')}>{cms.text('text53')}</small>
+        </div>
+
+        <div class="hero-rating-card">
+          <span class="stars" aria-hidden="true">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </span>
+          <span><strong {...cms.field('text54', 'text')}>{cms.text('text54')}</strong><small {...cms.field('text55', 'text')}>{cms.text('text55')}</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="marquee-band" aria-label="Why guardians choose Khaata">
+  <div class="marquee-track">
+    <span class="marquee-item"><i data-lucide="shield-check" aria-hidden="true"></i><strong {...cms.field('text56', 'text')}>{cms.text('text56')}</strong> <span {...cms.field('text57', 'text')}>{cms.text('text57')}</span></span>
+    <span class="marquee-item"><i data-lucide="map-pin" aria-hidden="true"></i><strong {...cms.field('text58', 'text')}>{cms.text('text58')}</strong> <span {...cms.field('text59', 'text')}>{cms.text('text59')}</span></span>
+    <span class="marquee-item"><i data-lucide="sparkles" aria-hidden="true"></i><strong {...cms.field('text60', 'text')}>{cms.text('text60')}</strong> <span {...cms.field('text61', 'text')}>{cms.text('text61')}</span></span>
+    <span class="marquee-item"><i data-lucide="user-round-check" aria-hidden="true"></i><strong {...cms.field('text62', 'text')}>{cms.text('text62')}</strong> <span {...cms.field('text63', 'text')}>{cms.text('text63')}</span></span>
+    <span class="marquee-item"><i data-lucide="wallet" aria-hidden="true"></i><strong {...cms.field('text64', 'text')}>{cms.text('text64')}</strong> <span {...cms.field('text65', 'text')}>{cms.text('text65')}</span></span>
+    <span class="marquee-item"><i data-lucide="message-circle" aria-hidden="true"></i><strong {...cms.field('text66', 'text')}>{cms.text('text66')}</strong> <span {...cms.field('text67', 'text')}>{cms.text('text67')}</span></span>
+    <span class="marquee-item"><i data-lucide="shield-check" aria-hidden="true"></i><strong {...cms.field('text68', 'text')}>{cms.text('text68')}</strong> <span {...cms.field('text69', 'text')}>{cms.text('text69')}</span></span>
+    <span class="marquee-item"><i data-lucide="map-pin" aria-hidden="true"></i><strong {...cms.field('text70', 'text')}>{cms.text('text70')}</strong> <span {...cms.field('text71', 'text')}>{cms.text('text71')}</span></span>
+    <span class="marquee-item"><i data-lucide="sparkles" aria-hidden="true"></i><strong {...cms.field('text72', 'text')}>{cms.text('text72')}</strong> <span {...cms.field('text73', 'text')}>{cms.text('text73')}</span></span>
+    <span class="marquee-item"><i data-lucide="user-round-check" aria-hidden="true"></i><strong {...cms.field('text74', 'text')}>{cms.text('text74')}</strong> <span {...cms.field('text75', 'text')}>{cms.text('text75')}</span></span>
+    <span class="marquee-item"><i data-lucide="wallet" aria-hidden="true"></i><strong {...cms.field('text76', 'text')}>{cms.text('text76')}</strong> <span {...cms.field('text77', 'text')}>{cms.text('text77')}</span></span>
+    <span class="marquee-item"><i data-lucide="message-circle" aria-hidden="true"></i><strong {...cms.field('text78', 'text')}>{cms.text('text78')}</strong> <span {...cms.field('text79', 'text')}>{cms.text('text79')}</span></span>
+  </div>
+</div>
+
+
+<section class="section" id="subjects">
+  <div class="shell">
+    <div class="section-head" data-reveal="">
+      <div>
+        <span class="eyebrow"><i data-lucide="library" aria-hidden="true"></i><span {...cms.field('text80', 'text')}>{cms.text('text80')}</span></span>
+        <h2 class="section-title"><span {...cms.field('text81', 'text')}>{cms.text('text81')}</span> <span class="hand-underline"><span {...cms.field('text82', 'text')}>{cms.text('text82')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </span></h2>
+        <p {...cms.field('text83', 'text', { class: "section-lead" })}>{cms.text('text83')}</p>
+      </div>
+      <a {...cms.field('link15', 'link', { class: "link-more" })}><span data-cms-text>{cms.text('link15.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="subject-grid" id="subjectGrid" data-reveal="" style="--d:60ms"></div>
+    <div class="level-strip" id="levelStrip" data-reveal="" style="--d:120ms"></div>
+  </div>
+</section>
+
+
+<section class="section section-cream" id="featured">
+  <div class="shell">
+    <div class="section-head" data-reveal="">
+      <div>
+        <span class="eyebrow eyebrow--mint"><i data-lucide="star" aria-hidden="true"></i><span {...cms.field('text84', 'text')}>{cms.text('text84')}</span></span>
+        <h2 class="section-title"><span {...cms.field('text85', 'text')}>{cms.text('text85')}</span> <span class="hand-underline"><span {...cms.field('text86', 'text')}>{cms.text('text86')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </span></h2>
+        <p {...cms.field('text87', 'text', { class: "section-lead" })}>{cms.text('text87')}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="badge badge--violet"><i data-lucide="heart" aria-hidden="true"></i><span data-shortlist-count="" {...cms.field('text88', 'text')}>{cms.text('text88')}</span> <span {...cms.field('text89', 'text')}>{cms.text('text89')}</span></span>
+        <a class="link-more" href="/tutors"><span {...cms.field('text90', 'text')}>{cms.text('text90')}</span> <span data-tutor-total="" {...cms.field('text91', 'text')}>{cms.text('text91')}</span> <span {...cms.field('text92', 'text')}>{cms.text('text92')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <div class="tutor-grid" id="featuredTutors"></div>
+
+    <p style="margin-top:22px;font-size:12.5px;color:rgb(var(--muted));display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+      <i data-lucide="info" aria-hidden="true" style="width:15px;height:15px;color:rgb(var(--primary))"></i> <span {...cms.field('text93', 'text')}>{cms.text('text93')}</span> <a style="color:rgb(var(--primary));font-weight:600" {...cms.field('link16', 'link')}><span data-cms-text>{cms.text('link16.text')}</span> <i data-lucide="arrow-right" aria-hidden="true" style="width:13px;height:13px;display:inline"></i></a>
+    </p>
+  </div>
+</section>
+
+
+<section class="section" id="areas">
+  <div class="shell">
+    <div class="areas-split">
+      <div data-reveal="">
+        <span class="eyebrow"><i data-lucide="map-pin" aria-hidden="true"></i><span {...cms.field('text94', 'text')}>{cms.text('text94')}</span></span>
+        <h2 class="section-title"><span {...cms.field('text95', 'text')}>{cms.text('text95')}</span> <span class="hand-underline"><span {...cms.field('text96', 'text')}>{cms.text('text96')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </span></h2>
+        <p {...cms.field('text97', 'text', { class: "section-lead" })}>{cms.text('text97')}</p>
+        <div class="areas-wrap" id="areaChips" style="margin-top:22px"></div>
+        <p class="areas-note"><i data-lucide="info" aria-hidden="true"></i><span {...cms.field('text98', 'text')}>{cms.text('text98')}</span> <a data-wa-link="" data-wa-message="Hi, do you have a tutor in my area?" style="color:rgb(var(--primary));font-weight:600" {...cms.field('link17', 'link')}><span data-cms-text>{cms.text('link17.text')}</span></a>.</p>
+      </div>
+
+      <div class="sticky-note" data-reveal="" style="--d:90ms;margin-top:4px">
+        <p {...cms.field('text99', 'text', { class: "sn-label" })}>{cms.text('text99')}</p>
+        <h3 {...cms.field('text100', 'text')}>{cms.text('text100')}</h3>
+        <p {...cms.field('text101', 'text')}>{cms.text('text101')}</p>
+        <a style="margin-top:16px" {...cms.field('link18', 'link', { class: "btn btn-primary btn-block" })}><span data-cms-text>{cms.text('link18.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <div class="sn-foot"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text102', 'text')}>{cms.text('text102')}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-cream" id="how">
+  <div class="shell">
+    <div class="section-head" data-reveal="">
+      <div>
+        <span class="eyebrow eyebrow--sun"><i data-lucide="route" aria-hidden="true"></i><span {...cms.field('text103', 'text')}>{cms.text('text103')}</span></span>
+        <h2 class="section-title"><span {...cms.field('text104', 'text')}>{cms.text('text104')}</span> <span class="hand-underline"><span {...cms.field('text105', 'text')}>{cms.text('text105')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </span></h2>
+        <p {...cms.field('text106', 'text', { class: "section-lead" })}>{cms.text('text106')}</p>
+      </div>
+    </div>
+
+    <div class="how-wrap">
+      <div data-reveal="">
+        <div class="tabs" role="tablist" aria-label="How Khaata works">
+          <button type="button" class="tab" role="tab" id="tab-guardian" aria-selected="true" aria-controls="panel-guardian" data-how-tab="guardian">
+            <i data-lucide="users" aria-hidden="true"></i><span {...cms.field('text107', 'text')}>{cms.text('text107')}</span> </button>
+          <button type="button" class="tab" role="tab" id="tab-tutor" aria-selected="false" aria-controls="panel-tutor" data-how-tab="tutor" tabindex="-1">
+            <i data-lucide="graduation-cap" aria-hidden="true"></i><span {...cms.field('text108', 'text')}>{cms.text('text108')}</span> </button>
+        </div>
+
+        <div class="tab-panel is-active" id="panel-guardian" role="tabpanel" aria-labelledby="tab-guardian">
+          <div class="step-list">
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text109', 'text', { class: "step-num" })}>{cms.text('text109')}</span>
+              <div>
+                <h3 {...cms.field('text110', 'text')}>{cms.text('text110')}</h3>
+                <p {...cms.field('text111', 'text')}>{cms.text('text111')}</p>
+                <span class="step-tag"><i data-lucide="check" aria-hidden="true"></i><span {...cms.field('text112', 'text')}>{cms.text('text112')}</span></span>
+              </div>
+            </div>
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text113', 'text', { class: "step-num" })}>{cms.text('text113')}</span>
+              <div>
+                <h3 {...cms.field('text114', 'text')}>{cms.text('text114')}</h3>
+                <p {...cms.field('text115', 'text')}>{cms.text('text115')}</p>
+                <span class="step-tag"><i data-lucide="clock" aria-hidden="true"></i><span {...cms.field('text116', 'text')}>{cms.text('text116')}</span></span>
+              </div>
+            </div>
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text117', 'text', { class: "step-num" })}>{cms.text('text117')}</span>
+              <div>
+                <h3 {...cms.field('text118', 'text')}>{cms.text('text118')}</h3>
+                <p {...cms.field('text119', 'text')}>{cms.text('text119')}</p>
+                <span class="step-tag"><i data-lucide="sparkles" aria-hidden="true"></i><span {...cms.field('text120', 'text')}>{cms.text('text120')}</span></span>
+              </div>
+            </div>
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text121', 'text', { class: "step-num" })}>{cms.text('text121')}</span>
+              <div>
+                <h3 {...cms.field('text122', 'text')}>{cms.text('text122')}</h3>
+                <p {...cms.field('text123', 'text')}>{cms.text('text123')}</p>
+                <span class="step-tag"><i data-lucide="shield-check" aria-hidden="true"></i><span {...cms.field('text124', 'text')}>{cms.text('text124')}</span></span>
+              </div>
+            </div>
+          </div>
+          <a style="margin-top:20px" {...cms.field('link19', 'link', { class: "btn btn-primary" })}><span data-cms-text>{cms.text('link19.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="tab-panel" id="panel-tutor" role="tabpanel" aria-labelledby="tab-tutor">
+          <div class="step-list">
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text125', 'text', { class: "step-num" })}>{cms.text('text125')}</span>
+              <div>
+                <h3 {...cms.field('text126', 'text')}>{cms.text('text126')}</h3>
+                <p {...cms.field('text127', 'text')}>{cms.text('text127')}</p>
+                <span class="step-tag"><i data-lucide="file-check-2" aria-hidden="true"></i><span {...cms.field('text128', 'text')}>{cms.text('text128')}</span></span>
+              </div>
+            </div>
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text129', 'text', { class: "step-num" })}>{cms.text('text129')}</span>
+              <div>
+                <h3 {...cms.field('text130', 'text')}>{cms.text('text130')}</h3>
+                <p {...cms.field('text131', 'text')}>{cms.text('text131')}</p>
+                <span class="step-tag"><i data-lucide="video" aria-hidden="true"></i><span {...cms.field('text132', 'text')}>{cms.text('text132')}</span></span>
+              </div>
+            </div>
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text133', 'text', { class: "step-num" })}>{cms.text('text133')}</span>
+              <div>
+                <h3 {...cms.field('text134', 'text')}>{cms.text('text134')}</h3>
+                <p {...cms.field('text135', 'text')}>{cms.text('text135')}</p>
+                <span class="step-tag"><i data-lucide="map-pin" aria-hidden="true"></i><span {...cms.field('text136', 'text')}>{cms.text('text136')}</span></span>
+              </div>
+            </div>
+            <div class="step">
+              <span aria-hidden="true" {...cms.field('text137', 'text', { class: "step-num" })}>{cms.text('text137')}</span>
+              <div>
+                <h3 {...cms.field('text138', 'text')}>{cms.text('text138')}</h3>
+                <p {...cms.field('text139', 'text')}>{cms.text('text139')}</p>
+                <span class="step-tag"><i data-lucide="wallet" aria-hidden="true"></i><span {...cms.field('text140', 'text')}>{cms.text('text140')}</span></span>
+              </div>
+            </div>
+          </div>
+          <a style="margin-top:20px" {...cms.field('link20', 'link', { class: "btn btn-primary" })}><span data-cms-text>{cms.text('link20.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="how-side" data-reveal="" style="--d:100ms">
+        <div class="sticky-note">
+          <p {...cms.field('text141', 'text', { class: "sn-label" })}>{cms.text('text141')}</p>
+          <h3 {...cms.field('text142', 'text')}>{cms.text('text142')}</h3>
+          <p data-media-fee="" {...cms.field('text143', 'text')}>{cms.text('text143')}</p>
+          <a style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;margin-top:12px;text-decoration:underline;text-underline-offset:2px" {...cms.field('link21', 'link')}> <span data-cms-text>{cms.text('link21.text')}</span> <i data-lucide="arrow-up-right" aria-hidden="true" style="width:13px;height:13px"></i>
+          </a>
+          <div class="sn-foot"><i data-lucide="info" aria-hidden="true"></i><span {...cms.field('text144', 'text')}>{cms.text('text144')}</span></div>
+        </div>
+
+        <div class="sticky-note sticky-note--mint">
+          <p {...cms.field('text145', 'text', { class: "sn-label" })}>{cms.text('text145')}</p>
+          <h3 {...cms.field('text146', 'text')}>{cms.text('text146')}</h3>
+          <div class="verify-list">
+            <div class="verify-item"><span class="vi"><i data-lucide="id-card" aria-hidden="true"></i></span><span {...cms.field('text147', 'text')}>{cms.text('text147')}</span></div>
+            <div class="verify-item"><span class="vi"><i data-lucide="file-text" aria-hidden="true"></i></span><span {...cms.field('text148', 'text')}>{cms.text('text148')}</span></div>
+            <div class="verify-item"><span class="vi"><i data-lucide="message-square" aria-hidden="true"></i></span><span {...cms.field('text149', 'text')}>{cms.text('text149')}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section-tight">
+  <div class="shell">
+    <div class="stats-band" data-reveal="">
+      <div class="stat">
+        <div class="stat-value"><span data-count="2800" {...cms.field('text150', 'text')}>{cms.text('text150')}</span><span class="suffix">+</span></div>
+        <p {...cms.field('text151', 'text', { class: "stat-label" })}>{cms.text('text151')}</p>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span data-count="480" {...cms.field('text152', 'text')}>{cms.text('text152')}</span><span class="suffix">+</span></div>
+        <p {...cms.field('text153', 'text', { class: "stat-label" })}>{cms.text('text153')}</p>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span data-count="96" {...cms.field('text154', 'text')}>{cms.text('text154')}</span><span class="suffix">%</span></div>
+        <p {...cms.field('text155', 'text', { class: "stat-label" })}>{cms.text('text155')}</p>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span data-count="3" {...cms.field('text156', 'text')}>{cms.text('text156')}</span><span {...cms.field('text157', 'text', { class: "suffix" })}>{cms.text('text157')}</span></div>
+        <p {...cms.field('text158', 'text', { class: "stat-label" })}>{cms.text('text158')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="reviews">
+  <div class="shell">
+    <div class="section-head" data-reveal="">
+      <div>
+        <span class="eyebrow"><i data-lucide="quote" aria-hidden="true"></i><span {...cms.field('text159', 'text')}>{cms.text('text159')}</span></span>
+        <h2 class="section-title"><span {...cms.field('text160', 'text')}>{cms.text('text160')}</span> <span class="hand-underline"><span {...cms.field('text161', 'text')}>{cms.text('text161')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+          </svg>
+        </span></h2>
+        <p {...cms.field('text162', 'text', { class: "section-lead" })}>{cms.text('text162')}</p>
+      </div>
+      <div class="slider-btns">
+        <button type="button" class="slider-btn" data-testi-prev="" aria-label="Previous review"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="slider-btn" data-testi-next="" aria-label="Next review"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="testi-track" id="testiTrack"></div>
+  </div>
+</section>
+
+
+<section class="section section-cream" id="faq">
+  <div class="shell">
+    <div class="section-head" data-reveal="" style="justify-content:center;text-align:center;flex-direction:column;align-items:center">
+      <span class="eyebrow eyebrow--sun"><i data-lucide="circle-help" aria-hidden="true"></i><span {...cms.field('text163', 'text')}>{cms.text('text163')}</span></span>
+      <h2 class="section-title" style="text-align:center;max-width:24ch;margin-inline:auto"><span {...cms.field('text164', 'text')}>{cms.text('text164')}</span> <span class="hand-underline"><span {...cms.field('text165', 'text')}>{cms.text('text165')}</span> <svg class="scribble" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 13c55-9 114-10 170-7 43 2 90 4 142-2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+        </svg>
+      </span></h2>
+      <p style="margin-inline:auto" {...cms.field('text166', 'text', { class: "section-lead" })}>{cms.text('text166')}</p>
+    </div>
+    <div class="faq-list" id="faqList" data-reveal=""></div>
+    <p style="text-align:center;margin-top:22px;font-size:12.5px;color:rgb(var(--muted))"> <span {...cms.field('text167', 'text')}>{cms.text('text167')}</span> <a data-wa-link="" data-wa-message="Hi, I have a question about tuition" style="color:rgb(var(--primary));font-weight:600" {...cms.field('link22', 'link')}><span data-cms-text>{cms.text('link22.text')}</span></a> <span {...cms.field('text168', 'text')}>{cms.text('text168')}</span> </p>
+  </div>
+</section>
+
+
+<section class="section-tight">
+  <div class="shell">
+    <div class="cta" data-reveal="">
+      <div>
+        <span class="eyebrow"><i data-lucide="graduation-cap" aria-hidden="true"></i><span {...cms.field('text169', 'text')}>{cms.text('text169')}</span></span>
+        <h2 {...cms.field('text170', 'text')}>{cms.text('text170')}</h2>
+        <p {...cms.field('text171', 'text')}>{cms.text('text171')}</p>
+      </div>
+      <div class="cta-actions">
+        <a {...cms.field('link23', 'link', { class: "btn btn-sun btn-lg" })}><span data-cms-text>{cms.text('link23.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a data-wa-link="" data-wa-message="Hi, I am looking for a tutor" {...cms.field('link24', 'link', { class: "btn btn-ghost btn-lg" })}>
+          <i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link24.text')}</span> </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo" aria-label="Khaata home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+              <path d="M8.5 8h8M8.5 12h6M8.5 16h4.5"></path><path d="M4 7h1.5M4 12h1.5M4 17h1.5"></path>
+            </svg>
+          </span>
+          <span class="logo-type"><span data-config="brandName" {...cms.field('text172', 'text', { class: "logo-word" })}>{cms.text('text172')}</span><span data-config="brandTagline" {...cms.field('text173', 'text', { class: "logo-tag" })}>{cms.text('text173')}</span></span>
+        </a>
+        <p data-config="brandAbout" {...cms.field('text174', 'text', { class: "footer-about" })}>{cms.text('text174')}</p>
+        <p lang="bn" style="margin-top:10px" {...cms.field('text175', 'text', { class: "footer-about bangla" })}>{cms.text('text175')}</p>
+        <div class="socials">
+          <a data-social="facebook" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Khaata on Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+          <a data-social="instagram" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Khaata on Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+          <a data-social="youtube" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="Khaata on YouTube"><i data-lucide="youtube" aria-hidden="true"></i></a>
+          <a data-social="tiktok" href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="Khaata on TikTok"><i data-lucide="music-2" aria-hidden="true"></i></a>
+          <a data-wa-link="" data-wa-message="Hi, I am looking for a tutor" href="#" target="_blank" rel="noopener" aria-label="Chat with Khaata on WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 {...cms.field('text176', 'text')}>{cms.text('text176')}</h4>
+        <div class="footer-links">
+          <a {...cms.field('link25', 'link')}><span data-cms-text>{cms.text('link25.text')}</span></a>
+          <a {...cms.field('link26', 'link')}><span data-cms-text>{cms.text('link26.text')}</span></a>
+          <a {...cms.field('link27', 'link')}><span data-cms-text>{cms.text('link27.text')}</span></a>
+          <a {...cms.field('link28', 'link')}><span data-cms-text>{cms.text('link28.text')}</span></a>
+          <a {...cms.field('link29', 'link')}><span data-cms-text>{cms.text('link29.text')}</span></a>
+          <a {...cms.field('link30', 'link')}><span data-cms-text>{cms.text('link30.text')}</span></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 {...cms.field('text177', 'text')}>{cms.text('text177')}</h4>
+        <div class="footer-links">
+          <a {...cms.field('link31', 'link')}><span data-cms-text>{cms.text('link31.text')}</span></a>
+          <a {...cms.field('link32', 'link')}><span data-cms-text>{cms.text('link32.text')}</span></a>
+          <a {...cms.field('link33', 'link')}><span data-cms-text>{cms.text('link33.text')}</span></a>
+          <a {...cms.field('link34', 'link')}><span data-cms-text>{cms.text('link34.text')}</span></a>
+          <a {...cms.field('link35', 'link')}><span data-cms-text>{cms.text('link35.text')}</span></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 {...cms.field('text178', 'text')}>{cms.text('text178')}</h4>
+        <div class="footer-links">
+          <a {...cms.field('link36', 'link')}><span data-cms-text>{cms.text('link36.text')}</span></a>
+          <a {...cms.field('link37', 'link')}><span data-cms-text>{cms.text('link37.text')}</span></a>
+          <a {...cms.field('link38', 'link')}><span data-cms-text>{cms.text('link38.text')}</span></a>
+          <a {...cms.field('link39', 'link')}><span data-cms-text>{cms.text('link39.text')}</span></a>
+          <a data-wa-link="" data-wa-message="Hi, I need help with a tutor request" {...cms.field('link40', 'link')}><span data-cms-text>{cms.text('link40.text')}</span></a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-col--contact">
+        <h4 {...cms.field('text179', 'text')}>{cms.text('text179')}</h4>
+        <div class="footer-contact">
+          <a class="contact-line" data-wa-link="" data-wa-message="Hi, I am looking for a tutor" href="#" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <span><strong style="color:rgb(var(--footer-text));font-weight:600" {...cms.field('text180', 'text')}>{cms.text('text180')}</strong><br /><span data-config="whatsappDisplay" {...cms.field('text181', 'text')}>{cms.text('text181')}</span></span>
+          </a>
+          <a class="contact-line" data-tel="" href="#">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span data-config="contact.phone" {...cms.field('text182', 'text')}>{cms.text('text182')}</span>
+          </a>
+          <a class="contact-line" data-mail="" href="#">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            <span data-config="contact.email" {...cms.field('text183', 'text')}>{cms.text('text183')}</span>
+          </a>
+          <p class="contact-line"><i data-lucide="map-pin" aria-hidden="true"></i><span data-config="contact.address" {...cms.field('text184', 'text')}>{cms.text('text184')}</span></p>
+          <p class="contact-line"><i data-lucide="clock" aria-hidden="true"></i><span data-config="contact.hours" {...cms.field('text185', 'text')}>{cms.text('text185')}</span></p>
+        </div>
+        <div class="footer-cta">
+          <strong {...cms.field('text186', 'text')}>{cms.text('text186')}</strong>
+          <p {...cms.field('text187', 'text')}>{cms.text('text187')}</p>
+          <a data-wa-link="" data-wa-message="Hi, I want to join Khaata as a tutor" {...cms.field('link41', 'link', { class: "btn btn-wa" })}>
+            <i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link41.text')}</span> </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-steps">
+      <div class="footer-step"><b><i data-lucide="search" aria-hidden="true"></i><span {...cms.field('text188', 'text')}>{cms.text('text188')}</span></b><span {...cms.field('text189', 'text')}>{cms.text('text189')}</span></div>
+      <div class="footer-step"><b><i data-lucide="send" aria-hidden="true"></i><span {...cms.field('text190', 'text')}>{cms.text('text190')}</span></b><span {...cms.field('text191', 'text')}>{cms.text('text191')}</span></div>
+      <div class="footer-step"><b><i data-lucide="sparkles" aria-hidden="true"></i><span {...cms.field('text192', 'text')}>{cms.text('text192')}</span></b><span {...cms.field('text193', 'text')}>{cms.text('text193')}</span></div>
+      <div class="footer-step"><b><i data-lucide="book-open-check" aria-hidden="true"></i><span {...cms.field('text194', 'text')}>{cms.text('text194')}</span></b><span {...cms.field('text195', 'text')}>{cms.text('text195')}</span></div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span data-year="" {...cms.field('text196', 'text')}>{cms.text('text196')}</span> <span data-config="brandName" {...cms.field('text197', 'text')}>{cms.text('text197')}</span> <span {...cms.field('text198', 'text')}>{cms.text('text198')}</span></p>
+      <div class="legal">
+        <a {...cms.field('link42', 'link')}><span data-cms-text>{cms.text('link42.text')}</span></a>
+        <a {...cms.field('link43', 'link')}><span data-cms-text>{cms.text('link43.text')}</span></a>
+        <a {...cms.field('link44', 'link')}><span data-cms-text>{cms.text('link44.text')}</span></a>
+        <a {...cms.field('link45', 'link')}><span data-cms-text>{cms.text('link45.text')}</span></a>
+      </div>
+      <div class="pay-chips" aria-label="Payment and service badges">
+        <span {...cms.field('text199', 'text', { class: "pay-chip" })}>{cms.text('text199')}</span>
+        <span {...cms.field('text200', 'text', { class: "pay-chip" })}>{cms.text('text200')}</span>
+        <span {...cms.field('text201', 'text', { class: "pay-chip" })}>{cms.text('text201')}</span>
+        <span {...cms.field('text202', 'text', { class: "pay-chip" })}>{cms.text('text202')}</span>
+        <span {...cms.field('text203', 'text', { class: "pay-chip" })}>{cms.text('text203')}</span>
+      </div>
+      <a data-to-top="" {...cms.field('link46', 'link', { class: "footer-top-btn" })}><span data-cms-text>{cms.text('link46.text')}</span> <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script is:inline src="/assets/js/config.js"></script>
+<script is:inline src="/assets/js/tutors.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline src="/assets/js/app.js"></script>
+
+
+
+</BaseLayout>
